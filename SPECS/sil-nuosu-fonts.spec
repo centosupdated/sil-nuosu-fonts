@@ -1,11 +1,11 @@
 %global fontname sil-nuosu
 %global fontconf 66-%{fontname}.conf
 
-%global archivename ttf-sil-nuosusil-2.1.1.tar.gz
+%global archivename NuosuSIL-2.200.tar.xz
 
 Name:           %{fontname}-fonts
-Version:        2.1.1
-Release:        14%{?dist}
+Version:        2.200
+Release:        2%{?dist}
 Summary:        The Nuosu SIL Font
 
 License:        OFL
@@ -24,8 +24,8 @@ used by a large ethnic group in southwestern China.
 Until this version, the font was called SIL Yi.
 
 %prep
-%setup -q -c %{name}
-sed -i 's/\r//' OFL.txt doc/FONTLOG.txt
+%setup -q -n NuosuSIL-%{version}
+sed -i 's/\r//' OFL.txt FONTLOG.txt
 
 %build
 
@@ -47,10 +47,19 @@ install -Dm 0644 -p %{SOURCE2} \
         %{buildroot}%{_datadir}/appdata/%{fontname}.metainfo.xml
 
 %_font_pkg -f %{fontconf} *.ttf
-%doc OFL.txt doc/FONTLOG.txt
+%doc OFL.txt FONTLOG.txt
 %{_datadir}/appdata/%{fontname}.metainfo.xml
 
 %changelog
+* Thu Apr  1 2021 Peng Wu <pwu@redhat.com> - 2.200-2
+- Rebuild the package
+- Resolves: #1762623
+
+* Tue Mar 30 2021 Peng Wu <pwu@redhat.com> - 2.200-1
+- Update to 2.200
+- Corrected shape of U+300D and U+300F
+- Resolves: #1762623
+
 * Fri Feb 09 2018 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.1-14
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
